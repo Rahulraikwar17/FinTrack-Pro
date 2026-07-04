@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrack-Pro</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <aside>
+      <div id="logo">
+        <i class="fa-solid fa-florin-sign"></i>
+        <div class="logo-text">
+          <h1>FinTrack Pro</h1>
+          <p>Personal Finance Tracker</p>
+        </div>
+      </div>
+      <menu>
+        <ul>
+          <li class="dashboard-btn active-btn">
+            <i class="fa-brands fa-dashcube"></i>Dashboard
+          </li>
+          <li class="settings-btn"><i class="fa-solid fa-gear"></i>Settings</li>
+        </ul>
+      </menu>
+      <button class="Reset-all-data">
+        <i class="fa-solid fa-arrow-rotate-left"></i>
+        Reset All Data
+      </button>
+
+      <div id="sidebar-footer">
+        <i class="fa-solid fa-florin-sign"></i>
+        <div class="logo-text">
+          <h1>FinTrack Pro</h1>
+          <p>© 2026 All Rights Reserved.</p>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <nav>
+        <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
+        <div class="welcome-text">
+          <h1>Welcome Back ,Dear 👋</h1>
+          <p>Here's your financial overview</p>
+        </div>
+        <div class="theme-profile">
+          <h5 class="current-currency"></h5>
+          <i id="theme" class="fa-solid fa-moon"></i>
+          <div
+            class="user"
+            style="
+              border: 1px solid var(--text-primary);
+              padding: 4px 25px;
+              border-radius: 50px;
+            "
+          >
+            <i class="fa-solid fa-user profile-logo" style="color: #3037ac"></i>
+            <h5 class="user-name" style="font-weight: 500"></h5>
+          </div>
+        </div>
+      </nav>
+
+      <div class="cards-grid">
+        <div class="card card-balance">
+          <div class="icon-wrap icon-balance">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <div class="card-body">
+            <p class="card-label">Current Balance</p>
+            <p class="card-amount amount-balance"></p>
+            <p class="card-sub">Total Balance</p>
+          </div>
+        </div>
+
+        <div class="card card-income">
+          <div class="icon-wrap icon-income">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+          </div>
+          <div class="card-body">
+            <p class="card-label">Total Income</p>
+            <p class="card-amount amount-income"></p>
+            <p class="card-sub">This Month</p>
+          </div>
+        </div>
+
+        <div class="card card-expense">
+          <div class="icon-wrap icon-expense">
+            <i class="fa-solid fa-arrow-trend-down"></i>
+          </div>
+          <div class="card-body">
+            <p class="card-label">Total Expense</p>
+            <p class="card-amount amount-expense"></p>
+            <p class="card-sub">This Month</p>
+          </div>
+        </div>
+        <div class="card card-transactions">
+          <div class="icon-wrap icon-transactions">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          </div>
+          <div class="card-body">
+            <p class="card-label">Total Transaction</p>
+            <p class="card-amount amount-transactions"></p>
+            <p class="card-sub">This Month</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-chart">
+        <form action="">
+          <h3 class="form-label">
+            <i class="fa-solid fa-file-circle-plus"></i> Add Transaction
+          </h3>
+
+          <div class="row1">
+            <div class="field">
+              <label for="amount">Amount</label>
+
+              <input
+                id="amount"
+                name="amount"
+                type="text"
+                placeholder="Enter amount"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="description">Discription</label>
+              <input
+                name="description"
+                id="description"
+                type="text"
+                placeholder="Enter title (e.g.salary)"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="types">Type</label>
+              <select name="type" id="types" required>
+                <option>Income</option>
+                <option>Expense</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="" selected disabled>Select a category</option>
+                <option>Food &amp; Dining</option>
+                <option>Shopping</option>
+                <option>Recharge &amp; Bills</option>
+                <option>Petrol &amp; Auto</option>
+                <option>Utilities</option>
+                <option>Salary</option>
+                <option>Entertainment</option>
+                <option>Work</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="date">Data</label>
+              <input
+                id="date"
+                name="date"
+                type="date"
+                onclick="this.showPicker()"
+                required
+              />
+            </div>
+          </div>
+
+          <button class="add-btn">
+            <i class="fa-solid fa-plus"></i> Add Transaction
+          </button>
+        </form>
+        <div class="chart-parent">
+          <div class="label-chart">
+            <i
+              class="fa-solid fa-chart-column"
+              style="color: blueviolet; margin-right: 10px"
+            ></i>
+            Your Financial Insights.
+          </div>
+          <div class="chart-wrapper">
+            <div class="canvas-box">
+              <canvas id="myChart"></canvas>
+              <div class="center-balance">
+                <div class="legend-item">
+                  <div class="dot balance"></div>
+                  <div class="text">
+                    <div class="label">Balance</div>
+                    <div class="value" id="chart-balance"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="legend">
+              <div class="legend-item">
+                <div class="dot income"></div>
+                <div class="text">
+                  <div class="label">Income</div>
+                  <div class="value" id="chart-income"></div>
+                </div>
+              </div>
+
+              <div class="legend-item">
+                <div class="dot expense"></div>
+                <div class="text">
+                  <div class="label">Expense</div>
+                  <div class="value" id="chart-expense"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="no-insights">
+            <h1>No transactions yet</h1>
+            <p>Add your first transaction to view your financial insights.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="transactions-card">
+        <h3 class="transactions-card-label">
+          <i class="fa-solid fa-arrow-down-up-across-line"></i> Transactions
+        </h3>
+
+        <div class="transactions-filter">
+          <button class="all-btn">All</button>
+          <button class="income-btn">Income</button>
+          <button class="expense-btn">Expense</button>
+        </div>
+
+        <div class="transactions-list"></div>
+      </div>
+
+      <div class="settings-page">
+        <div class="settings-header">
+          <h1 class="settings-title">Settings</h1>
+          <p class="settings-subtitle">
+            Manage your account profile and Currency.
+          </p>
+        </div>
+
+        <div class="profile-card">
+          <h2 class="profile-card-title">Profile Details</h2>
+
+          <div class="profile-fields-row">
+            <div class="fullname-field">
+              <label class="fullname-label" for="fullname">UserName</label>
+              <input
+                type="text"
+                id="fullname"
+                placeholder="Fullname"
+                class="fullname-input"
+              />
+            </div>
+
+            <div class="currency-field">
+              <label class="currency-label" for="currency"
+                >Primary Currency</label
+              >
+              <select id="currency" class="currency-select">
+                <option>USD ($)</option>
+                <option>INR (₹)</option>
+                <option>EUR (€)</option>
+                <option>GBP (£)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="save-profile-btn">Save</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
