@@ -919,6 +919,8 @@ main {
   }
   main {
     width: 100%;
+
+    padding-bottom: 100px;
     border-radius: 0;
   }
   .hamburger {
